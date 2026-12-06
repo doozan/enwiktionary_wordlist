@@ -212,7 +212,7 @@ class Sense():
         r"(?:gerund|pp|cond|fut|infinitive|imp|impf|neg_imp|pres|pret)_\w+": "1", # patern matches will always be themselves
     }
 
-    alt_form_pattern = r"(?:^|A |An |\(|[,;:\)] )(" + "|".join(form_of_prefix.keys()) + r") (?:of|in) ([^,;:()]*)[,;:()]?"
+    alt_form_pattern = r"(?:^|A |An |\(|[,;:\)] )(" + "|".join(form_of_prefix.keys()) + r") (?:of|in) ([^;:()]*)[,;:()]?"
 
     # Add "form" after the alt form pattern is generated so it doesn't warn on every literal string with the phrase "form of xxx"
     form_of_prefix["form"] = "alt"

@@ -3,9 +3,9 @@ from enwiktionary_wordlist.sense import Sense
 def run_test_sense_form(gloss, formtype, lemma, nonform):
     print("testing: ", gloss)
     sense = Sense([("gloss", gloss)])
-    assert sense.formtype == formtype
-    assert sense.lemma == lemma
-    assert sense.nonform == nonform
+    assert sense.formtype == formtype, [sense.formtype, formtype]
+    assert sense.lemma == lemma, [sense.lemma, lemma]
+    assert sense.nonform == nonform, [sense.nonform, nonform]
 
 def test_sense():
     data = [
@@ -16,13 +16,13 @@ def test_sense():
 
     sense = Sense(data)
     assert sense.qualifier == "rare"
-    assert sense.nyms == [('syn', None, ['syn1', 'syn2'])]
+    assert sense.nyms == [('syn', None, ('syn1', 'syn2'))]
     assert sense.formtype == "old"
     assert sense.lemma == "fuego"
     assert sense.nonform == "(mostly"
 
     run_test_sense_form("An alternative form of centollo", "alt", "centollo", "")
-    run_test_sense_form("feminine noun of test word, testing", "f", "test word", "testing")
+    run_test_sense_form("feminine noun of test word, testing", "f", "test word, testing", "")
     run_test_sense_form("testing, alternative form of test word", "alt", "test word", "testing")
     run_test_sense_form("alternative spelling of test", "alt", "test", "")
     run_test_sense_form("nonstandard form of 1.ª", "alt", "1.ª", "")
