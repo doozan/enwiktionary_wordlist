@@ -88,6 +88,15 @@ class AllForms:
 
         return [x[0] for x in res]
 
+    def get_all_lemma_forms(self, filter_pos):
+        if isinstance(filter_pos, list):
+            in_clause = ",".join(["?"]*len(filter_pos))
+            res = self.dbcon.execute(f"SELECT lemma, form FROM forms WHERE pos IN ({in_clause})", filter_pos)
+        else:
+            res = self.dbcon.execute(f"SELECT lemma, form FROM forms WHERE pos=?", (filter_pos,))
+
+        return [(x[0], x[1]) for x in res]
+
     @classmethod
     def from_data(cls, allforms_data, dbfilename=None):
         self = cls(dbfilename)
