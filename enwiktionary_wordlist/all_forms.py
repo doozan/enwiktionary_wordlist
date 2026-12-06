@@ -82,7 +82,7 @@ class AllForms:
         if filter_pos:
             if isinstance(filter_pos, list):
                 in_clause = ",".join(["?"]*len(filter_pos))
-                res = self.dbcon.execute(f"SELECT DISTINCT form FROM forms WHERE pos IN ({in_clause})")
+                res = self.dbcon.execute(f"SELECT DISTINCT form FROM forms WHERE pos IN ({in_clause})", filter_pos)
             else:
                 res = self.dbcon.execute(f"SELECT DISTINCT form FROM forms WHERE pos=?", (filter_pos,))
 
