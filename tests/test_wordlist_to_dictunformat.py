@@ -184,3 +184,40 @@ test;   tests
     res = "\n".join(exporter.export())
     assert res == expected
 
+def test_field_register_region():
+
+    data = """\
+_____
+test
+pos: n
+  meta: {{es-noun|m}}
+  g: m
+  gloss: sense 1
+    q: qualifier
+    field: medicine
+    register: formal
+    region: region1; region2
+  gloss: sense 2
+    q: qualifier
+    field: green
+    register: formal; archaic
+"""
+
+    expected = """\
+##:pagecount:1
+##:formcount:2
+_____
+test;   tests
+<b>test</b> <i>noun, m</i> (<i>pl</i> tests)
+<ol style="padding:0; margin-left: 1em; margin-top: .2em; margin-bottom: 1em">
+<li>[<i>qualifier; medicine; formal; region1, region2</i>] sense 1</li>
+<li>[<i>qualifier; green; formal, archaic</i>] sense 2</li>
+</ol>\
+"""
+
+    wordlist = Wordlist(data.splitlines())
+    exporter = WordlistToDictunformat(wordlist)
+    print( "\n".join(exporter.export()))
+    res = "\n".join(exporter.export())
+    assert res == expected
+

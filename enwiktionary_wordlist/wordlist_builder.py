@@ -429,7 +429,9 @@ class WordlistBuilder:
                         nyms += n[2]
                 # TODO: add qualifier, or just skip this if not used by make_word_entry?
                 s[nym] = "; ".join(nyms) if nyms else None
-            s["regional"] = "; ".join(sense.regions) if sense.regions else None
+            s["field"] = "; ".join(sense.regions) if sense.regions else None
+            s["register"] = "; ".join(sense.registers) if sense.registers else None
+            s["region"] = "; ".join(sense.fields) if sense.fields else None
 
             subsenses = []
             for subsense in sense.subsenses:

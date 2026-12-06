@@ -144,8 +144,12 @@ class WordlistToDictunformat():
             return new_text
 
         line = [f"<li>"]
-        if sense.qualifier:
-            line.append(f"[<i>{sense.qualifier}</i>] ")
+        qualifier_data = [sense.qualifier] if sense.qualifier else []
+        for k in ["fields", "registers", "regions"]:
+            if getattr(sense, k):
+                qualifier_data.append(", ".join(getattr(sense, k)))
+        if qualifier_data:
+            line.append(f"[<i>{'; '.join(qualifier_data)}</i>] ")
 
         line.append(html.escape(sense.gloss))
 

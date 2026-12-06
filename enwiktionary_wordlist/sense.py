@@ -12,8 +12,12 @@ class Sense():
         self.qualifier = None
         self.usage = []
         self.id = None
-        self._regiondata = None
+        self._region_data = None
         self._regions = None
+        self._field_data = None
+        self._fields = None
+        self._register_data = None
+        self._registers = None
         self._nymdata = []
         self._nyms = []
         self.examples = []
@@ -60,8 +64,12 @@ class Sense():
                     self._nymdata.append((key, value))
                 else:
                     self.qualifier = value
-            elif key == "regional":
-                self._regiondata = value
+            elif key == "region":
+                self._region_data = value
+            elif key == "field":
+                self._field_data = value
+            elif key == "register":
+                self._register_data = value
             else:
                 raise ValueError(f"Unexpected data: {key}, {value}")
 
@@ -115,17 +123,31 @@ class Sense():
         return self._nyms
 
     @property
+    def fields(self):
+        if self._field_data:
+            self._fields = self.parse_list(self._field_data)
+            self._field_data = None
+        return self._fields
+
+    @property
+    def registers(self):
+        if self._register_data:
+            self._registers = self.parse_list(self._register_data)
+            self._register_data = None
+        return self._registers
+
+    @property
     def regions(self):
-        if self._regiondata:
-            self._regions = self.parse_list(self._regiondata)
-            self._regiondata = None
+        if self._region_data:
+            self._regions = self.parse_list(self._region_data)
+            self._region_data = None
         return self._regions
 
     @classmethod
     def parse_list(cls, syndata):
         if syndata == "":
-            return []
-        return syndata.split("; ")
+            return ()
+        return tuple(syndata.split("; "))
 
     @classmethod
     def parse_form_of(cls, definition):
@@ -146,10 +168,10 @@ class Sense():
 
         res = re.search(cls.alt_form_pattern, definition)
         if res:
-            print(f"Found non-template form of: {definition}", file=sys.stderr)
             formtype = cls.form_of_prefix[res.group(1)]
             lemma = res.group(2)
             nonform = re.sub(re.escape(res.group(0)), "", definition).strip()
+            print(f"Found non-template form of: {definition}", (formtype, lemma, nonform), file=sys.stderr)
             return (formtype, lemma, nonform)
 
         return (None,None,None)
