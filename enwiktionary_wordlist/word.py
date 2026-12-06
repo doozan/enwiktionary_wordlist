@@ -176,7 +176,8 @@ class Word():
 #        self.senses.append(sense)
 
     def _parse_meta(self):
-        if not self._meta_parsed and self.meta:
+        if not self._meta_parsed:
+
             self._meta_parsed = True
             self.add_forms_from_meta()
 
@@ -186,7 +187,6 @@ class Word():
 
     @property
     def form_of(self):
-        self._parse_meta()
         self._parse_sense_data()
         return self._form_of
 
@@ -200,7 +200,9 @@ class Word():
             return form in self.forms.get(formtype,[])
         return any(self.get_formtypes(form))
 
+
     def add_forms_from_meta(self):
+
         for template in templates.iter_templates(self.meta):
             if template.name in ["head", "head-lite"]:
                 data = self.get_head_forms(template)
