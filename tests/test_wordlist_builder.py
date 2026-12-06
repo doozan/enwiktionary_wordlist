@@ -196,7 +196,7 @@ def test_fullentry():
 pos: v
   meta: {{es-verb|descans|ar}} {{es-conj-ar|descans|combined=1}}
   gloss: to sit, to rest on
-    q: intransitive, also figuratively\
+    q: intransitive, also figurative\
 """
 
 def test_noun_forms():
@@ -604,7 +604,7 @@ def test_noconj():
 pos: v
   meta: {{es-verb|descans|ar}}
   gloss: to sit, to rest on
-    q: intransitive, also figuratively\
+    q: intransitive, also figurative\
 """
 
 def test_bad_conjugation():
@@ -1543,3 +1543,163 @@ pos: n
     new_entry = next(WordlistBuilder.from_wordlist(wordlist, exclude_generated=False, exclude_empty=False))
     print(new_entry)
     assert new_entry == wordlist_data
+
+def test_term_labels():
+    orig_text="""\
+==Spanish==
+
+===Verb===
+{{es-verb}} {{tlb|es|colloquial}}
+
+# {{lb|es|intransitive|Nicaragua|Costa Rica|Rioplatense}} to [[vend]]
+# {{lb|es|transitive|Rioplatense|Paraguay}} to [[haggle]]
+# {{lb|es|intransitive|Rioplatense}} to act with [[meanness]] and [[greed]]
+# {{lb|es|transitive|Chile}} to [[tease]]
+"""
+
+
+    wordlist_data = """\
+_____
+test
+pos: v
+  meta: {{es-verb}}
+  q: colloquial
+  gloss: to vend
+    q: intransitive, Nicaragua, Costa Rica, Rioplatense
+  gloss: to haggle
+    q: transitive, Rioplatense, Paraguay
+  gloss: to act with meanness and greed
+    q: intransitive, Rioplatense
+  gloss: to tease
+    q: transitive, Chile\
+"""
+
+    entry = builder.entry_to_text(orig_text, "test")
+    print("\n".join(entry))
+    entry = ["_____", "test"] + entry
+    assert "\n".join(entry) == wordlist_data
+
+
+    wordlist = Wordlist(wordlist_data.splitlines())
+
+    new_entry = next(WordlistBuilder.from_wordlist(wordlist, exclude_generated=False, exclude_empty=False))
+    print(new_entry)
+    assert new_entry == wordlist_data
+
+
+def test_empty_subgloss():
+
+    # subgloss is just a label without any gloss text
+
+    orig_text="""\
+==Spanish==
+
+===Noun===
+{{es-noun|m}}
+
+# any of a number of small [[bird]]s
+## {{rfdef|es}}<!--this shouldn't generate a subgloss line -->
+"""
+
+
+    wordlist_data = """\
+_____
+test
+pos: n
+  meta: {{es-noun|m}}
+  g: m
+  gloss: any of a number of small birds\
+"""
+
+    entry = builder.entry_to_text(orig_text, "test")
+    print("\n".join(entry))
+    entry = ["_____", "test"] + entry
+    assert "\n".join(entry) == wordlist_data
+
+
+    wordlist = Wordlist(wordlist_data.splitlines())
+
+    new_entry = next(WordlistBuilder.from_wordlist(wordlist, exclude_generated=False, exclude_empty=False))
+    print(new_entry)
+    assert new_entry == wordlist_data
+
+def test_multi_transclude():
+
+    # subgloss is just a label without any gloss text
+
+    orig_text="""\
+==Spanish==
+
+===Noun===
+{{es-noun|m}}
+
+# {{tcl|es|Arabia|id=Q31945,region}}
+"""
+
+
+    wordlist_data = """\
+_____
+test
+pos: n
+  meta: {{es-noun|m}}
+  g: m
+  gloss: {{tcl|es|Arabia|id=Q31945}}
+  gloss: {{tcl|es|Arabia|id=region}}\
+"""
+
+    entry = builder.entry_to_text(orig_text, "test")
+    print("\n".join(entry))
+    entry = ["_____", "test"] + entry
+    assert "\n".join(entry) == wordlist_data
+
+
+    wordlist = Wordlist(wordlist_data.splitlines())
+
+    new_entry = next(WordlistBuilder.from_wordlist(wordlist, exclude_generated=False, exclude_empty=False))
+    print(new_entry)
+    assert new_entry == wordlist_data
+
+def test_comments():
+
+    # comment in lines
+
+    orig_text="""\
+==Spanish==
+
+====Noun====
+{{es-noun|m}}
+
+# [[ranch]]
+# [[shed]], [[barn]]
+# [[mess]] {{gloss|mealtime}}
+<!-- # grotty [[grub]] Comment this back in when the definition can be written in standard English rather than slang. I suspect some link with the next definition. -->
+#* {{RQ:Arlt JR|El juguete rabioso|passage=A la hora del '''rancho''', chapoteando en el barro, nos acercamos a las ollas hediondas de comida.}}
+# {{lb|es|nautical}} [[crew]]'s [[quarters]]
+"""
+
+
+    wordlist_data = """\
+_____
+test
+pos: n
+  meta: {{es-noun|m}}
+  g: m
+  gloss: ranch
+  gloss: shed, barn
+  gloss: mess (mealtime)
+  gloss: crew's quarters
+    q: nautical\
+"""
+
+    entry = builder.entry_to_text(orig_text, "test")
+    print("\n".join(entry))
+    entry = ["_____", "test"] + entry
+    assert "\n".join(entry) == wordlist_data
+
+
+    wordlist = Wordlist(wordlist_data.splitlines())
+
+    new_entry = next(WordlistBuilder.from_wordlist(wordlist, exclude_generated=False, exclude_empty=False))
+    print(new_entry)
+    assert new_entry == wordlist_data
+

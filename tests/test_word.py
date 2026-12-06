@@ -100,3 +100,16 @@ pos: n
     word = Word(wordlist, "test", data)
 
     print(word.senses)
+
+def test_multi_plural():
+    data=[line.strip().split(": ") for line in """\
+pos: n
+  meta: {{es-noun|m|#,#s,foo}}
+  g: m
+  gloss: sense 1\
+          """.splitlines()]
+
+    wordlist = Wordlist()
+    word = Word(wordlist, "test", data)
+
+    assert word.forms == {'pl': ['test', 'tests', 'foo']}
