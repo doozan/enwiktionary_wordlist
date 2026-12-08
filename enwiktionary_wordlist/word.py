@@ -74,7 +74,10 @@ class Word():
         # strip "no" and direct objects that preceed the verb conjugation
         # "no te metes" -> "metes"
         if self.pos == "v" and " " in form:
-            form = re.sub(f"(^|[|])(?:no )?(?:(?:me|te|se|nos|os) )?", r'\1', form)
+            if self.word.startswith("no ") or " no " in self.word:
+                form = re.sub(f"(^|[|])(?:(?:me|te|se|nos|os) )?", r'\1', form)
+            else:
+                form = re.sub(f"(^|[|])(?:no )?(?:(?:me|te|se|nos|os) )?", r'\1', form)
 
         if form not in self._forms[formtype]:
             self._forms[formtype].append(form)
